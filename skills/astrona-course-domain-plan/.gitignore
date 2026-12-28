@@ -1,0 +1,19 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+
+# Python bytecode from scripts/
+__pycache__/
+*.py[cod]
+
+# Runtime output — these skills generate a course repo, never inside this folder.
+# Listed so a stray run from here can't dirty the tree.
+/.astrona/
+/astrona.yaml
+/astrona.yml
+/sections/

@@ -24,6 +24,65 @@ you **symlink** each skill from this repo into the folder the agent reads. Then:
 
 The [`justfile`](justfile) automates making and removing those symlinks.
 
+## The skills, and the order to use them
+
+Every skill is invoked by name in Claude Code (`/astrona-course-lab`, …) or picked automatically
+from its description. `/astrona-course-authoring-skills` is the router — ask it and it points at
+the right one.
+
+### Building a whole course (a domain, many sections)
+
+Three phases, run in order. Each one stops and hands off, so you review before the next starts.
+
+| Order | Command | What you get | Where it stops |
+| --- | --- | --- | --- |
+| 1 | `/astrona-course-domain-plan <domain>` | `.astrona/blueprint.yaml` — sections, modules, objectives, playground needs, planned diagrams, capstones | Waits for you to approve or edit the blueprint |
+| 2 | `/astrona-course-domain-scaffold` | Directory tree, `course.md` stubs, section + root READMEs, quiz stubs, `astrona.yaml` | Before any prose is written |
+| 3 | `/astrona-course-domain-build` | Playgrounds, chapters, Mermaid diagrams, labs, capstones, quizzes | When the work list is clear — resumable any time |
+
+Phase 3 drives the single-artifact skills below; it does not replace them. It records progress in
+`.astrona/build-state.yaml`, so a run interrupted on Tuesday continues on Friday, and
+`--only <section-id>` does one section at a time.
+
+```sh
+/astrona-course-domain-plan Securing Workloads, 25% of the Istio Certified Associate exam
+# review .astrona/blueprint.yaml, edit it, then:
+/astrona-course-domain-scaffold
+/astrona-course-domain-build
+```
+
+Adding a section to a course that already exists is the same three commands — phase 1 reads the
+existing `astrona.yaml`, continues the numbering, and phase 2 appends without touching what is
+already written.
+
+### Working on one thing
+
+Reach for these directly when the unit of work is a single file, module or lab. Phase 3 calls the
+same skills for you when you are building a whole course.
+
+| Command | Use it for |
+| --- | --- |
+| `/astrona-course-expand-material <section> <module>` | Turn rough notes or a stub into a beginner-friendly chapter, woven with playground "Try it" checkpoints |
+| `/astrona-course-deep-dive <section> <module>` | Split one dense module into a landing page plus ordered low-level parts |
+| `/astrona-course-lab create lab\|playground <section> <module>` | Scaffold a graded lab or an ungraded playground with the astrona CLI |
+| `/astrona-course-lab-docs <lab path>` | Rewrite a lab's `question.md` / `solution.md` into exam-style docs derived from its validation scripts |
+| `/astrona-course-create-challenge` | An unguided challenge — goal and constraints, no step list |
+| `/astrona-course-generate-assessment` | A quiz or knowledge check from stated objectives and real source material |
+| `/astrona-course-review-accuracy` | Evidence-backed technical review of existing material |
+
+### Typical orders
+
+- **New module in an existing section:** `/astrona-course-lab create playground` →
+  `/astrona-course-expand-material` → `/astrona-course-deep-dive` (only if the chapter outgrew one
+  read) → `/astrona-course-lab create lab` → `/astrona-course-lab-docs` →
+  `/astrona-course-generate-assessment`.
+- **Existing chapter that reads thin:** `/astrona-course-review-accuracy` →
+  `/astrona-course-expand-material`.
+- **Chapter that has become a wall of text:** `/astrona-course-deep-dive`.
+
+Each skill folder has its own `README.md` with the full walkthrough, its scripts, and what to do
+when something fails.
+
 ## Requirements
 
 - [`just`](https://github.com/casey/just) — `brew install just`

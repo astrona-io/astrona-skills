@@ -71,6 +71,14 @@ Lower-level = **mechanism**, not kernel/library source. For each part, push the 
 
 Do **not** drop to kernel struct names, source functions, or on-the-wire byte layouts unless the user explicitly asks — they rarely help on a certification exam and bury the parts that do.
 
+**Draw it.** Each of those five is exactly what a diagram is for: a flow becomes a `flowchart`
+or a `sequenceDiagram`, a lifecycle becomes a `stateDiagram-v2`, a precedence rule becomes a
+small decision `flowchart`. A part that explains a mechanism and shows no picture of it is
+usually one paste away from being much clearer. Quote every node label, stay under ~12 nodes,
+no colors, and add one sentence after the block saying what to take from it — house style in
+[`~/.claude/skills/astrona-course-domain-build/references/diagrams.md`](~/.claude/skills/astrona-course-domain-build/references/diagrams.md).
+Text diagrams are fine for a small ASCII table of stages; anything with branching goes in Mermaid.
+
 Keep the teaching craft from `astrona-course-expand-material`:
 
 - concrete instance **before** every general rule;
