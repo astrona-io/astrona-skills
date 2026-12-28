@@ -1,0 +1,72 @@
+# Curriculum blueprint — written by /astrona-course-domain-plan, consumed by
+# /astrona-course-domain-scaffold and /astrona-course-domain-build.
+#
+# This file is the design record for the course. Commit it. Edit it by hand and
+# re-run scaffold/build; both are idempotent and will not overwrite written prose.
+#
+# Schema: references/blueprint-schema.md in the astrona-course-domain-plan skill.
+
+version: 1
+mode: new                       # new | extend
+
+course:
+  id: ATS000
+  title: <Domain title as the course is named>
+  git_url: ssh://git@github.com/astrona-io/ATS000.git
+  description: >
+    One paragraph on what this course covers and who it is for.
+  certification:                # delete this block for a non-certification course
+    name: <Certification name>
+    code: <CODE>
+    provider: <Provider>
+    domain: <Exam domain name>
+    weight: 25
+  environment:
+    runtime: kind               # kind | qemu
+    # pinned versions, free-form keys:
+    # istio: "1.30.5"
+
+defaults:
+  playground: true
+  module_lab: false
+  capstone: true
+  section_quiz: true
+  final_quiz: true
+
+# Only for mode: extend — what the repo already has, so nothing collides.
+# existing:
+#   schema: v2
+#   sections:
+#     - section-010
+
+sections:
+  - id: section-010
+    title: <Competency cluster>
+    curriculum_item: "<Exam curriculum item this maps to — or: unverified>"
+    description: >
+      What this section makes the reader able to do, and why it sits here in the
+      order.
+    modules:
+      - id: module-01
+        title: <Action the reader can perform afterwards>
+        objectives:
+          - <After this you can … — gradeable verb>
+          - <…>
+          - <…>
+          - <…>
+        outline:
+          - <Teaching beat 1>
+          - <Teaching beat 2>
+          - <Teaching beat 3>
+        diagrams:
+          - type: flowchart     # flowchart | sequence | state | er | gantt | timeline
+            shows: <The mechanism this diagram makes visible>
+        playground: true
+        playground_env: >
+          What must already exist for the reader to observe the subject:
+          components installed, namespaces/hosts/disks present, the deliberate
+          variation to compare against — and what is deliberately absent.
+    capstone:
+      title: <Section capstone name>
+      objective: >
+        One scenario combining every module in this section.
